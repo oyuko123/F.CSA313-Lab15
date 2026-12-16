@@ -53,6 +53,12 @@ class CalculatorTest {
     }
 
     @Test
+    @DisplayName("multiply: бүхэл тооны хязгаараас хэтрэхэд Java int утга буцаана")
+    void multiplyOverflowUsesJavaIntSemantics() {
+        assertEquals(-2, calc.multiply(Integer.MAX_VALUE, 2));
+    }
+
+    @Test
     @DisplayName("divide: яг хуваагдах")
     void divideExactly() {
         assertEquals(5, calc.divide(10, 2));
@@ -85,4 +91,9 @@ class CalculatorTest {
         assertEquals(-3, calc.divide(7, -2));
     }
 
+    @Test
+    @DisplayName("divide: MIN_VALUE-ийг -1-д хуваахад Java int утга буцаана")
+    void divideMinValueByNegativeOneUsesJavaIntSemantics() {
+        assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, -1));
+    }
 }
