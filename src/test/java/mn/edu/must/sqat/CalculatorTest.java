@@ -96,4 +96,23 @@ class CalculatorTest {
     void divideMinValueByNegativeOneUsesJavaIntSemantics() {
         assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, -1));
     }
+
+    @Test
+    @DisplayName("percentOf: ердийн хувь")
+    void percentOfBasic() {
+        assertEquals(50.0, calc.percentOf(1, 2), 0.001);
+    }
+
+    @Test
+    @DisplayName("percentOf: тэг хуваарь")
+    void percentOfZeroDenominator() {
+        assertEquals(0.0, calc.percentOf(5, 0), 0.001);
+    }
+
+    @Test
+    @DisplayName("percentOf: сөрөг утга")
+    void percentOfNegativeValue() {
+        assertEquals(-25.0, calc.percentOf(-1, 4), 0.001);
+    }
+
 }
